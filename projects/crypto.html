@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Can a crypto dashboard keep itself up to date? · Milind Saxena</title>
+  <meta name="description" content="Yes. A scheduled Databricks pipeline collects the top 20 coins every 30 minutes, checks the data and feeds a Power BI dashboard. On 17 December 2026 it…">
+  <meta property="og:title" content="Can a crypto dashboard keep itself up to date? · Milind Saxena">
+  <meta property="og:description" content="Yes. A scheduled Databricks pipeline collects the top 20 coins every 30 minutes, checks the data and feeds a Power BI dashboard. On 17 December 2026 it…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://boredmongoose.github.io/projects/crypto.html">
+  <meta property="og:image" content="https://boredmongoose.github.io/assets/og/crypto.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://boredmongoose.github.io/projects/crypto.html">
+  <meta name="theme-color" content="#f3efe5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../signal.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the case study</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 36 24"><path d="M2 21 L9 4 L16 21 L23 4 L30 21" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="33" cy="5" r="2.6" fill="currentColor"/></symbol></svg>
+  <header class="nav">
+    <a class="logo" href="../index.html"><svg aria-hidden="true"><use href="#mark"/></svg>MILIND SAXENA</a>
+    <nav aria-label="Main"><a href="../index.html#work">All projects</a><a href="../index.html#about">About</a></nav>
+    <a class="btn sm" href="../index.html#contact">Hire me</a>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="case-top">
+      <p class="crumb mono"><a href="../index.html#work">Work</a>/<b>PRJ-12</b>/<span>Data engineering · Crypto</span></p>
+      <h1 class="metal">Can a crypto dashboard keep itself up to <span class="it">date?</span></h1>
+      <div class="case-lede">
+        <p>Yes. A scheduled Databricks pipeline collects the top 20 coins every 30 minutes, checks the data and feeds a Power BI dashboard. On 17 December 2026 it showed Bitcoin down 30% in 30 days, and stablecoins up 3.6 points to 16.2% of the top 20&#x27;s value.</p>
+        <dl class="spec">
+          <dt>Data</dt><dd>Top 20 cryptocurrencies by market cap, from the CoinGecko API</dd>
+          <dt>Period</dt><dd>Last 90 days by the hour, then a new reading every 30 minutes</dd>
+          <dt>Tools</dt><dd>Databricks (Auto Loader, Lakeflow Declarative Pipelines, Jobs, Asset Bundles), SQL, Python, Power BI</dd>
+          <dt>Code</dt><dd><a href="https://github.com/BoredMongoose/crypto-lakehouse">github.com/BoredMongoose/crypto-lakehouse ↗</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <div class="impact">
+      <div><span class="mono">Business question</span><p>What is the crypto market doing right now, and can a dashboard answer that without anyone updating it?</p></div>
+      <div><span class="mono">Recommendation</span><p>Use it to follow the market, not to trade: prices can be 30 minutes old or a little more. If someone needs to act faster, replace the scheduled job with a streaming price feed.</p></div>
+      <div><span class="mono">Result</span><strong>30 min</strong><p>Between automatic updates, for 20 coins and 90 days of hourly history. If data is late, missing or duplicated, the run fails and emails me.</p></div>
+    </div>
+
+    <div class="case-doc">
+      <nav class="toc" aria-label="On this page"><a href="#results" class="on">Results</a><a href="#how">How I did it</a><a href="#limits">What could be wrong</a><a href="#learned">What I learned</a></nav>
+      <div>
+        <section id="results"><p class="kick mono"><b>01</b><i></i>Results</p>
+          <h2>The whole market on one page.</h2>
+          <figure class="case-fig">
+            <div class="imgbox"><img src="../assets/projects/crypto-lakehouse/market.webp" width="2000" height="1155" loading="lazy" decoding="async" alt="The whole market on one page. Screenshot from 17 December 2026. Six headline numbers, the market&#x27;s total value, how risky each coin was against what it returned, and the day&#x27;s winners and losers."></div>
+            <figcaption><span class="mono">Fig. 1</span><strong>The whole market on one page.</strong> Screenshot from 17 December 2026. Six headline numbers, the market&#x27;s total value, how risky each coin was against what it returned, and the day&#x27;s winners and losers.</figcaption>
+          </figure>
+          <figure class="case-fig">
+            <div class="imgbox"><img src="../assets/projects/crypto-lakehouse/coin_explorer.webp" width="2000" height="1155" loading="lazy" decoding="async" alt="Pick any coin to see its story. Price by the hour, returns over 7, 30 and 90 days, and the gain or loss each day."></div>
+            <figcaption><span class="mono">Fig. 2</span><strong>Pick any coin to see its story.</strong> Price by the hour, returns over 7, 30 and 90 days, and the gain or loss each day.</figcaption>
+          </figure>
+        </section>
+
+        <section id="how"><p class="kick mono"><b>02</b><i></i>How I did it</p>
+          <h2>From raw data to a <span class="it">decision.</span></h2>
+          <ol class="method">
+            <li>A Databricks job calls the CoinGecko API every 30 minutes and saves the raw response before anything touches it.</li>
+            <li>A SQL pipeline turns the raw files into clean tables in three steps: load only the new files, apply quality rules and keep one row per coin and time, then calculate the returns, volatility and headline numbers.</li>
+            <li>Four checks run after every update: all coins present, data under 30 minutes old, shares adding up to 100%, and no duplicates. If one fails, the run fails and emails me.</li>
+            <li>Power BI reads the final tables directly from Databricks instead of keeping its own copy, and an open page refreshes itself every 30 minutes.</li>
+            <li>The tables, jobs and schedule are all defined in code, so one command sets up the whole Databricks side.</li>
+          </ol>
+        </section>
+
+        <section id="limits"><p class="kick mono"><b>03</b><i></i>What could make this wrong</p>
+          <h2>The limits, said out loud.</h2>
+          <ul class="notes">
+            <li><span>01</span>Past totals lean high: the history covers the coins that were in the top 20 on 16 December 2026, so coins that had already dropped out are missing.</li>
+            <li><span>02</span>Percentages are shares of the top 20 coins, not of the whole crypto market.</li>
+            <li><span>03</span>Missing hours use the coin&#x27;s last known value, for up to 24 hours.</li>
+          </ul>
+        </section>
+
+        <section id="learned" class="case-two">
+          <div><p class="kick mono"><b>04</b><i></i>What I learned</p>
+            <ul class="notes">
+            <li><span>01</span>Missing data can look like news: one coin was absent from 479 of 2,160 hours, which showed up as false crashes in the market total.</li>
+            <li><span>02</span>Save the raw API response first. When I changed a rule, I could rebuild every table without calling the API again.</li>
+            <li><span>03</span>Plan for rate limits: the 90-day history load was refused more than 10 times, waited, retried and still finished.</li>
+            </ul>
+          </div>
+          <div><p class="kick mono"><b>05</b><i></i>What I'd do next</p>
+            <ul class="notes">
+            <li><span>01</span>Add a live mode that updates about every minute, for demos.</li>
+            <li><span>02</span>Keep the list of top 20 coins for each day, so past totals include coins that later dropped out.</li>
+            <li><span>03</span>Send an alert when a coin moves far more than it usually does in a day.</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="code-cta"><a class="btn red" href="https://github.com/BoredMongoose/crypto-lakehouse">See the code on GitHub ↗</a><a class="btn" href="../index.html#work">All projects</a></div>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="workforce.html"><span class="mono">← Previous · PRJ-11</span><b>Workforce diversity</b></a>
+      <a href="ipl.html"><span class="mono">Next · PRJ-01 →</span><b>Moneyball IPL</b></a>
+    </nav>
+  </main>
+
+  <footer class="foot mono"><div class="wrap"><span>© 2026 Milind Saxena</span><span>Ghaziabad · Delhi NCR</span><span class="links"><a href="mailto:milind.sax01@gmail.com">Email</a><a href="https://www.linkedin.com/in/milind-saxena-54399722a">LinkedIn</a><a href="https://github.com/BoredMongoose">GitHub</a></span></div></footer>
+  <script>
+    // highlight the section you're reading in the side menu
+    const toc = [...document.querySelectorAll(".toc a")], parts = toc.map((a) => document.querySelector(a.getAttribute("href")));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) toc.forEach((a, i) => a.classList.toggle("on", parts[i] === e.target)); }), { rootMargin: "-35% 0px -60% 0px" });
+    parts.forEach((p) => io.observe(p));
+  </script>
+</body>
+</html>

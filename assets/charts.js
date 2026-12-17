@@ -34,6 +34,11 @@
     const f_bottom = (box) => (box.clientWidth < 420 ? 72 : 54);   // room for the legend to wrap on phones
 
   const C = {
+    // The one project that is a dashboard, so it shows a screenshot instead of a drawn chart
+    crypto(box, o = {}) {
+      const src = "assets/projects/crypto-lakehouse/", img = (f, w, h) => `<img src="${src}${f}.webp" width="${w}" height="${h}" alt="Power BI dashboard of the top 20 cryptocurrencies" decoding="async">`;
+      box.innerHTML = o.small ? img("tile", 760, 439) : `<a href="${src}market.webp" target="_blank" rel="noopener">${img("market", 2000, 1155)}</a>`;
+    },
     // Price against runs added: a nearly flat line says price barely predicts performance
     ipl(box, o = {}) {
       const f = frame(box, o.small ? [8, 8, 8, 8] : [14, 14, 32, 44]), xs = scale(0, 27, f.x0, f.x1), ys = scale(-90, 165, f.y1, f.y0), d = P.ipl;
@@ -117,6 +122,7 @@
 
   // the projects, in the order they appear; the title of each chart is its finding
   window.PROJECTS = [
+    { id: "crypto", chart: "crypto", tag: "Databricks + Power BI", title: "A crypto dashboard that updates itself", stat: "30 min", statText: "between automatic updates", note: "Screenshot from 17 December 2026. Click it to see it full size.", page: "crypto" },
     { id: "ipl", chart: "ipl", tag: "IPL 2025", title: "Auction price barely predicts performance", stat: "10%", statText: "of performance explained by price", note: "Each dot is a player. Coloured dots beat the average player, grey fell short.", page: "ipl" },
     { id: "ttc", chart: "ttc", tag: "Toronto subway", title: "Subway delays nearly doubled", stat: "+85%", statText: "delay minutes vs 2014–16", note: "Minutes of delay in the past 12 months.", page: "ttc" },
     { id: "cause", chart: "ttcCause", tag: "Toronto subway", title: "Passengers drove the rise, not trains", stat: "76%", statText: "of the extra delay", note: "Change in delay minutes a year, 2014–16 to 2023–25. Orange is passengers and the public.", page: "ttc" },
@@ -132,6 +138,10 @@
 
   // short summary shown in the homepage dialog, one per case study page (taken from that page's lede)
   window.SUMMARIES = {
+    crypto: { q: "What is the crypto market doing right now, and can a dashboard answer that without anyone updating it?",
+      a: "Yes. A scheduled pipeline collects the top 20 coins every 30 minutes, checks the data and feeds the dashboard. On 17 December 2026 it showed Bitcoin down 30% in 30 days.",
+      rec: "Use it to follow the market, not to trade: prices can be 30 minutes old or a little more. To act faster, switch to a streaming price feed.",
+      data: "Top 20 coins from CoinGecko: 90 days by the hour, then every 30 minutes", tools: "Databricks, SQL, Python, Power BI" },
     ipl: { q: "Are IPL teams getting value for their auction money?",
       a: "Price explained only about 10% of what players delivered in IPL 2025. Bumrah and ₹1-crore Unadkat were the best value, ₹27-crore Pant was among the costliest flops, and 36% of cheap buys never played a match.",
       rec: "Pay for proven, consistent performers (elite bowling was the best value), not one hot season, and don't fill the squad with budget buys who never play.",

@@ -3,6 +3,7 @@
 Personal portfolio of **Milind Saxena**, data analyst. Live at https://boredmongoose.github.io
 
 Each project answers one question with public data:
+- [Crypto market monitor](https://github.com/BoredMongoose/crypto-lakehouse): a Databricks pipeline and Power BI dashboard that update every 30 minutes
 - [TTC subway delays](https://github.com/BoredMongoose/ttc-subway-delays): why Toronto's subway delays nearly doubled since 2014
 - [A/B test: Cookie Cats](https://github.com/BoredMongoose/ab-test-cookie-cats): should a mobile game move its first gate, and was the experiment sound?
 - [Telco churn](https://github.com/BoredMongoose/telco-churn-profit): who will cancel, and who's worth saving?

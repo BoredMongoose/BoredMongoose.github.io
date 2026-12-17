@@ -6,7 +6,7 @@
       <div class="plot" data-chart="${p.chart}" data-small aria-hidden="true"></div>
       <div class="n">${p.stat}<span>${p.statText}</span></div></button>`).join("") +
     `<div class="t me" id="contact"><b>Open to data analyst roles, Delhi NCR or remote</b>
-      <div><a href="mailto:milind.sax01@gmail.com">milind.sax01@gmail.com</a><a href="assets/Milind_Saxena_Resume.pdf">Download résumé</a></div></div>`;
+      <div><a href="mailto:milind.sax01@gmail.com">milind.sax01@gmail.com</a><a href="assets/Milind_Saxena_Resume.pdf">Analyst résumé</a><a href="assets/Milind_Saxena_Data_Engineer_Resume.pdf">Data engineer résumé</a></div></div>`;
 
   function open(i, push = true) {
     const p = window.PROJECTS[i]; if (!p) return;
